@@ -1,0 +1,31 @@
+# ==============================================================================
+# OmniCall v2 — Pinned Production Dependencies (RTX 3070 8 GB / CUDA 12.x)
+# Safe local `--dry-run` and unit tests only require `numpy` (and optional `scipy`).
+# ==============================================================================
+
+# Core DSP & Config
+numpy==1.26.4
+scipy==1.14.1
+python-dotenv==1.0.1
+audioop-lts==0.2.1; python_version >= "3.13"
+
+# ONNX Runtime GPU + Offline FP16 Converter (for IndicConformer-600M CTC & Kokoro-82M)
+onnxruntime-gpu==1.20.1
+onnx==1.17.0
+onnxconverter-common==1.14.0
+
+# Speech-to-Text (English CTranslate2 int8_float16) & VAD & Optional LID
+faster-whisper==1.1.1
+silero-vad==5.1.2
+speechbrain==1.0.2
+
+# Low-Latency Neural TTS (Kokoro-82M Apache-2.0 + Piper VITS ONNX)
+kokoro-onnx==0.4.5
+piper-tts==1.2.0
+
+# PyTorch (required by IndicConformer `preprocessor.ts` TorchScript Mel frontend)
+torch==2.5.1
+torchaudio==2.5.1
+
+# Optional Audited Cloud Fallback (ONLY used if ENABLE_GEMINI_FALLBACK=true)
+# google-genai==1.5.0

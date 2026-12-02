@@ -1,0 +1,36 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Model Caches & Large Weights
+models_cache/
+*.gguf
+*.onnx
+*.onnx.data
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Virtual Environments & Python Bytecode
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Telemetry, Logs & Runtime Outputs
+logs/
+*.jsonl
+*.log
+*.wav
+*.pcm
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
